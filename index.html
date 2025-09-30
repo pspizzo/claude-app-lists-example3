@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Manager</title>
+    <link rel="stylesheet" href="/src/scss/main.scss">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <h1>List Manager</h1>
+            <button id="new-list-btn" class="btn btn-primary">New List</button>
+        </header>
+
+        <main class="main">
+            <!-- Lists sidebar -->
+            <aside class="sidebar">
+                <h2>My Lists</h2>
+                <div id="lists-container" class="lists-container">
+                    <!-- Lists will be loaded here -->
+                </div>
+            </aside>
+
+            <!-- Main content area -->
+            <section class="content">
+                <div id="welcome-view" class="view welcome-view">
+                    <h2>Welcome to List Manager</h2>
+                    <p>Select a list from the sidebar or create a new one to get started.</p>
+                </div>
+
+                <div id="list-view" class="view list-view hidden">
+                    <div class="list-header">
+                        <h2 id="list-title"></h2>
+                        <div class="list-actions">
+                            <button id="add-item-btn" class="btn btn-secondary">Add Item</button>
+                            <button id="delete-list-btn" class="btn btn-danger">Delete List</button>
+                        </div>
+                    </div>
+
+                    <div class="list-items">
+                        <ul id="items-container" class="items-container">
+                            <!-- List items will be loaded here -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for creating new list -->
+    <div id="new-list-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New List</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="new-list-form">
+                    <div class="form-group">
+                        <label for="list-name">List Name *</label>
+                        <input type="text" id="list-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="list-description">Description</label>
+                        <textarea id="list-description" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create List</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for adding new item -->
+    <div id="new-item-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Item</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="new-item-form">
+                    <div class="form-group">
+                        <label for="item-content">Item Content *</label>
+                        <input type="text" id="item-content" name="content" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Item</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

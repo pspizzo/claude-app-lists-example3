@@ -1,0 +1,20 @@
+{
+  "name": "list-manager-frontend",
+  "version": "1.0.0",
+  "description": "Web frontend for the list management REST API",
+  "main": "src/js/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && npm run copy-server",
+    "preview": "vite preview",
+    "copy-server": "cp -r server/* dist/",
+    "build-full": "npm run build && echo 'Build completed! The dist/ folder contains both frontend and backend files.'"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "sass": "^1.69.0"
+  },
+  "dependencies": {
+    "sortablejs": "^1.15.0"
+  }
+}
